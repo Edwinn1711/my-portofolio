@@ -118,7 +118,7 @@ const HeroSection = () => {
 
                 {/* DOWNLOAD CV */}
                 <Link
-                  href="/Devin-Siahaan-CV.pdf"
+                  href="/devinsiahaancv.pdf"
                   download="Devin-Siahaan-CV.pdf"
                   className="flex-1"
                 >
