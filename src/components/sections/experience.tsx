@@ -39,18 +39,17 @@ const PORTFOLIO_EXPERIENCE: ExperienceItem[] = [
   },
   {
     id: 2,
-    startDate: "Feb 2026",
-    endDate: "Jun 2026",
-    title: "AEGIS-X — Intelligent Security Operations",
-    company: "Cybersecurity Developer · Security Operations Project",
+    startDate: "Nov 2026",
+    endDate: "Dec 2026",
+    title: "KAWALRISET — Evidence-Driven Academic Citation & Revision Intelligence",
+    company: "Full-Stack & AI Developer · Google Developer Hackathon",
     description: [
-      "Developed a Security Operations Center (SOC) platform combining Next.js, Python FastAPI, Go, and Wazuh SIEM/XDR for security event monitoring and threat investigation.",
-      "Integrated an AI security analyst to interpret log findings, explain potential attack patterns, and recommend evidence-based mitigations.",
-      "Implemented detection rules with Sigma and mapped security findings to the MITRE ATT&CK framework.",
-      "Built an investigation dashboard and interactive attack graph to visualize relationships between IP addresses, devices, and suspicious activity.",
-      "Designed incident response playbooks and supporting analytical infrastructure using PostgreSQL, OpenSearch, and Docker.",
+      "Developed an evidence-driven citation verification pipeline to cross-reference academic claims against source literature and flag unsupported or misattributed references.",
+      "Implemented automated revision intelligence features to track manuscript edits, evaluate argument consistency, and generate structured feedback for academic authors.",
+      "Integrated LLM-based document analysis with structured text parsing to extract bibliographic metadata and surface verifiable supporting evidence.",
+      "Built a responsive web interface and backend API workflow to handle document uploads, real-time verification results, and clear source traceability.",
     ],
-    skills: [SkillNames.NEXTJS, SkillNames.PYTHON, SkillNames.GO, SkillNames.POSTGRES, SkillNames.DOCKER],
+    skills: [],
   },
   {
     id: 3,
@@ -68,6 +67,62 @@ const PORTFOLIO_EXPERIENCE: ExperienceItem[] = [
   },
   {
     id: 4,
+    startDate: "Jan 2026",
+    endDate: "Mar 2026",
+    title: "AEGIS-X — Security Operation Center (SOC) Platform",
+    company: "Full-Stack & Security Engineer · Security Operations & AI Project",
+    description: [
+      "Developed a Security Operations Center (SOC) platform combining Next.js, Python FastAPI, Go, and Wazuh SIEM/XDR for real-time threat detection across multiple endpoints.",
+      "Integrated an AI security analyst to interpret log findings, explain potential attack patterns, and recommend evidence-based mitigations.",
+      "Implemented detection rules with Sigma and mapped security findings to the MITRE ATT&CK framework.",
+      "Built an investigation dashboard and interactive attack graph to visualize relationships between IP addresses, devices, and suspicious activity.",
+      "Designed incident response playbooks and supporting analytical infrastructure using PostgreSQL, OpenSearch, and Docker.",
+    ],
+    skills: [SkillNames.NEXTJS, SkillNames.PYTHON, SkillNames.GO, SkillNames.POSTGRES, SkillNames.DOCKER],
+  },
+  {
+    id: 5,
+    startDate: "Dec 2025",
+    endDate: "Jan 2026",
+    title: "Task Management System",
+    company: "Web Developer · Course Project",
+    description: [
+      "Developed a web-based Task Management System to organize, manage, and monitor tasks efficiently.",
+      "Designed a responsive and user-friendly interface to simplify task management and improve user experience.",
+      "Implemented task creation, updating, and progress tracking features to support effective workflow management.",
+      "Integrated frontend and backend functionalities to ensure smooth application performance and reliable data management.",
+    ],
+    skills: [],
+  },
+  {
+    id: 6,
+    startDate: "Dec 2025",
+    endDate: "Jan 2026",
+    title: "Distributed Network Lab Equipment Lending System — HAProxy & MongoDB Replica Set",
+    company: "Backend & Distributed Systems Developer · Course Project",
+    description: [
+      "Developed a web-based Network Lab Equipment Lending Application.",
+      "Configured HAProxy load balancing and MongoDB Replica Set for high availability and failover.",
+      "Integrated backend services and tested system stability under concurrent requests and node failures.",
+    ],
+    skills: [SkillNames.MONGODB, SkillNames.LINUX],
+  },
+  {
+    id: 7,
+    startDate: "Dec 2025",
+    endDate: "Jan 2026",
+    title: "DNS, Web Server, Load Balancer & Multi-Domain Mail Server with Ansible",
+    company: "System & Network Infrastructure Engineer · Course Project",
+    description: [
+      "Automated distributed server deployment and configuration using Ansible.",
+      "Configured DNS, Web Server, Load Balancer, and multi-domain Mail Server.",
+      "Implemented traffic distribution and cross-domain email communication.",
+      "Tested service connectivity, load balancing, and mail routing across virtual machines.",
+    ],
+    skills: [SkillNames.LINUX],
+  },
+  {
+    id: 8,
     startDate: "Jan 2025",
     endDate: "Jun 2025",
     title: "Toba Batak Culinary — Digital Culinary Platform",
@@ -157,6 +212,7 @@ const ExperienceCard = ({
             ))}
           </ul>
 
+          {experience.skills.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {experience.skills.map((skillName) => {
               const skill = SKILLS[skillName];
@@ -176,6 +232,7 @@ const ExperienceCard = ({
               );
             })}
           </div>
+          )}
         </CardContent>
       </Card>
     </motion.div>
