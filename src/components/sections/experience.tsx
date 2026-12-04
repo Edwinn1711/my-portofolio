@@ -140,6 +140,7 @@ const PORTFOLIO_EXPERIENCE: ExperienceItem[] = [
 const ExperienceSection = () => {
   return (
     <SectionWrapper
+      id="experience"
       className="flex flex-col items-center justify-center min-h-[120vh] py-20"
     >
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">

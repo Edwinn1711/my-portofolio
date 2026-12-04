@@ -10,6 +10,9 @@ import RevealAnimation from "@/components/reveal-animations";
 
 export async function generateStaticParams() {
   const posts = getBlogPosts();
+  // Cache Components requires at least one param. With no posts yet,
+  // prerender a placeholder slug that resolves to notFound().
+  if (posts.length === 0) return [{ slug: "no-posts" }];
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -20,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getBlogPost(slug);
   if (!post) notFound();
   return {
-    title: `${post.metadata.title} | Portfolio`,
+    title: `${post.metadata.title} | Devin Siahaan`,
     description: post.metadata.summary,
   };
 }

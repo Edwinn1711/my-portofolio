@@ -4,6 +4,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProper
 import { ChibiScene, type ChibiSceneApi, type ScenePointerEvent, type RuntimeEvent } from "@chibi3d/runtime";
 import { SKILLS, KEYBOARD_SKILL_ORDER } from "@/data/constants";
 import { setSceneStatus } from "@/lib/scene-health";
+import { getCurrentSectionId } from "@/lib/current-section";
 import { usePreloader } from "../preloader";
 import { createKeyboardScene, resolveKeyboardAsset, type KeyboardSkill } from "./scene";
 import { createKeyInput, isTypingTarget } from "./input";
@@ -107,7 +108,10 @@ const scene = useMemo(
     const controller = createKeyboardMotion(api.current, scene, (next) => {
       setSection(next);
       input.releaseAll();
-      const hash = next === "hero" ? "" : `#${next}`;
+      // The keyboard only tracks 4 sections; read the real one from the page
+      // so Experience and Organizations get their own hash.
+      const current = next === "hero" ? null : getCurrentSectionId() ?? next;
+      const hash = current ? `#${current}` : "";
       window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + hash);
     }, markActive);
     motion.current = controller;

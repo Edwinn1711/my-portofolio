@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 
 import { config } from "@/data/config";
+import { getCurrentSectionId } from "@/lib/current-section";
 import FunnyThemeToggle from "@/components/theme/funny-theme-toggle";
 import OnlineUsers from "@/components/realtime/online-users";
 import { GameTrigger } from "@/components/game/game-trigger";
@@ -149,7 +150,7 @@ const READINESS: PreviewPhoto = {
   position: "top",
 };
 const ENHANCEMENT: PreviewPhoto = {
-  src: `${BASE}/ta1-pengembangan-cri-domain/ta1.jpeg`,
+  src: `${BASE}/ta1-pengembangan-cri-domain/cover.svg`,
   label: "Cybersecurity Assessment Enhancement",
   alt: "Pengembangan platform cybersecurity readiness",
   position: "top",
@@ -194,6 +195,32 @@ export default function Header({ loader = false, githubStars }: HeaderProps) {
     setIsOpen(false);
   }, [pathname]);
 
+  // Keep the URL hash in step with the section in view, including
+  // Experience and Organizations, which the keyboard scene does not track.
+  useEffect(() => {
+    if (!isHome) return;
+    let frame = 0;
+    const syncHash = () => {
+      frame = 0;
+      const sectionId = getCurrentSectionId();
+      const hash = sectionId ? `#${sectionId}` : "";
+      if (window.location.hash === hash) return;
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname + window.location.search + hash
+      );
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(syncHash);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [isHome]);
+
   useEffect(() => {
     if (!isOpen) return;
     const previousOverflow = document.body.style.overflow;
@@ -217,7 +244,10 @@ export default function Header({ loader = false, githubStars }: HeaderProps) {
 
   const openMenu = () => {
     if (!isOpen) {
-      const hash = window.location.hash;
+      // On the home page, highlight the section actually in view; the URL
+      // hash can lag behind because the keyboard scene only tracks 4 sections.
+      const sectionId = isHome ? getCurrentSectionId() : null;
+      const hash = sectionId ? `#${sectionId}` : isHome ? "" : window.location.hash;
       const index = NAV_ITEMS.findIndex((item) =>
         hash && item.href.endsWith(hash)
       );
@@ -303,7 +333,10 @@ export default function Header({ loader = false, githubStars }: HeaderProps) {
               {/* Small editorial navigation header */}
               <div className="mb-6 flex items-center justify-between gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.21em] text-slate-400 sm:mb-8 sm:text-xs">
                 <span>Devin Siahaan <span className="text-cyan-300/70">/</span> Navigation</span>
-                <span className="hidden sm:inline">Explore portfolio — 01 / 06</span>
+                <span className="hidden sm:inline">
+                  Explore portfolio — {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                  {String(NAV_ITEMS.length).padStart(2, "0")}
+                </span>
               </div>
 
               <div className="grid flex-1 items-center gap-9 lg:grid-cols-[minmax(0,0.97fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16">
@@ -369,6 +402,7 @@ export default function Header({ loader = false, githubStars }: HeaderProps) {
                               alt={currentPhoto.alt}
                               fill
                               sizes="(max-width: 1024px) 90vw, 50vw"
+                              unoptimized={currentPhoto.src.endsWith(".svg")}
                               className="object-cover"
                               style={{ objectPosition: currentPhoto.position ?? "center" }}
                               onError={() => markImageBroken(currentPhoto.src)}
