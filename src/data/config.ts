@@ -33,14 +33,14 @@ const config = {
   ],
   author: "Devin Siahaan",
   email: "devinedwinsiahaan171105@gmail.com",
-  site: "hhttps://v0-devinsiahaan.vercel.app",
+  site: "https://v0-devinsiahaan.vercel.app",
 
   // for github stars button
   githubUsername: "Edwinn1711",
   githubRepo: "my-portofolio",
 
   get ogImg() {
-    return this.site + "/assets/seo/og-image.png";
+    return this.site + "/assets/seo/og-image.jpg";
   },
   social: {
     twitter: "",
