@@ -1,36 +1,25 @@
+import { Hero } from "@/components/sections/hero";
+import { About } from "@/components/sections/about";
+import { Projects } from "@/components/sections/projects";
+import { Failover } from "@/components/sections/failover";
+import { Skills } from "@/components/sections/skills";
+import { Achievements } from "@/components/sections/achievements";
+import { Journey } from "@/components/sections/journey";
+import { Philosophy } from "@/components/sections/philosophy";
+import { Contact } from "@/components/sections/contact";
 
-"use client";
-
-import SmoothScroll from "@/components/smooth-scroll";
-import { cn } from "@/lib/utils";
-import AnimatedBackground from "@/components/animated-background";
-
-import HeroSection from "@/components/sections/hero";
-import SkillsSection from "@/components/sections/skills";
-import ExperienceSection from "@/components/sections/experience";
-import OrganizationsSection from "@/components/sections/organizations";
-import ProjectsSection from "@/components/sections/projects";
-import ContactSection from "@/components/sections/contact";
-
-function MainPage() {
+export default function HomePage() {
   return (
-    <SmoothScroll>
-      <AnimatedBackground />
-
-      <main
-        className={cn(
-          "bg-slate-100 dark:bg-transparent canvas-overlay-mode"
-        )}
-      >
-        <HeroSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <OrganizationsSection />
-        <ProjectsSection />
-        <ContactSection />
-      </main>
-    </SmoothScroll>
+    <main id="main">
+      <Hero />
+      <About />
+      <Projects />
+      <Failover />
+      <Skills />
+      <Achievements />
+      <Journey />
+      <Philosophy />
+      <Contact />
+    </main>
   );
 }
-
-export default MainPage;

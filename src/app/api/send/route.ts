@@ -10,6 +10,8 @@ const EmailSchema = z.object({
   fullName: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(254),
   message: z.string().trim().min(10).max(5000),
+  // Honeypot: people never see this field, bots fill it in.
+  website: z.string().max(200).optional(),
 });
 
 // Pembatasan sederhana untuk development.
@@ -114,7 +116,15 @@ export async function POST(req: Request) {
       );
     }
 
-    const { fullName, email, message } = result.data;
+    const { fullName, email, message, website } = result.data;
+
+    // Pretend success so a bot does not learn that it was filtered.
+    if (website) {
+      return Response.json(
+        { success: true, message: "Message accepted for delivery." },
+        { status: 200 }
+      );
+    }
 
     const resend = new Resend(apiKey);
 

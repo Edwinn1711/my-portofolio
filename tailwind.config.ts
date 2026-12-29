@@ -1,102 +1,50 @@
 import type { Config } from "tailwindcss";
 
-const {
-  default: flattenColorPalette,
-} = require("tailwindcss/lib/util/flattenColorPalette");
-
-const config = {
-  darkMode: ["class"],
-  content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
-  ],
-  prefix: "",
+const config: Config = {
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
+    colors: {
+      transparent: "transparent",
+      current: "currentColor",
+      ink: "#050505",
+      coal: "#111111",
+      char: "#1B1B1B",
+      // Secondary text on light backgrounds (6.9:1). On black, use it for lines only.
+      graphite: "#555555",
+      // Secondary text on black (about 7:1).
+      mute: "#9A9C9F",
+      silver: "#BFC1C4",
+      light: "#D9D9D9",
+      fog: "#E9E9E7",
+      paper: "#F5F5F2",
+      white: "#FFFFFF",
+      // The current project's colour, set by an element with projectColors().
+      project: "var(--project)",
+      "on-project": "var(--on-project)",
+      // Status only: a server or a check that works, or does not.
+      up: "#22C55E",
+      down: "#FF4B3E",
+    },
+    fontFamily: {
+      display: ["var(--font-display)", "sans-serif"],
+      sans: ["var(--font-body)", "sans-serif"],
+      mono: ["var(--font-label)", "monospace"],
     },
     extend: {
-      fontFamily: {
-        sans: ["var(--font-sans)", "sans-serif"],
-        display: ["var(--font-display)", "sans-serif"],
-        // `font-mono` renders Space Grotesk (same as body) — Space Mono dropped.
-        mono: ["var(--font-sans)", "sans-serif"],
+      screens: {
+        // Laptops tall enough for a project to fill the screen.
+        stage: { raw: "(min-width: 1024px) and (min-height: 660px)" },
       },
-      colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        brand: "var(--brand)",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
+      fontSize: {
+        label: ["0.8125rem", { lineHeight: "1.5" }],
+        lead: ["clamp(1.125rem, 0.95rem + 0.6vw, 1.5rem)", { lineHeight: "1.5" }],
+        title: ["clamp(1.75rem, 1.2rem + 2vw, 3.25rem)", { lineHeight: "1.02", letterSpacing: "-0.035em" }],
+        head: ["clamp(2.75rem, 1.2rem + 6vw, 7.5rem)", { lineHeight: "1.02", letterSpacing: "-0.05em" }],
       },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-      },
+      transitionTimingFunction: { out: "cubic-bezier(0.16, 1, 0.3, 1)" },
     },
   },
-  plugins: [require("tailwindcss-animate"), addVariablesForColors],
-} satisfies Config;
+  plugins: [],
+};
 
 export default config;
-// This plugin adds each Tailwind color as a global CSS variable, e.g. var(--gray-200).
-function addVariablesForColors({ addBase, theme }: any) {
-  let allColors = flattenColorPalette(theme("colors"));
-  let newVars = Object.fromEntries(
-    Object.entries(allColors).map(([key, val]) => [`--${key}`, val])
-  );
-
-  addBase({
-    ":root": newVars,
-  });
-}

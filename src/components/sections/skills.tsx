@@ -1,82 +1,76 @@
 "use client";
 
-import { useEffect, type CSSProperties } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SectionWrapper from "../ui/section-wrapper";
-import { SectionHeader } from "./section-header";
-import { SKILLS, KEYBOARD_SKILL_ORDER } from "@/data/constants";
-import { usePerfProfile } from "@/hooks/use-perf-profile";
-import { cn } from "@/lib/utils";
-import { useSceneStatus } from "@/lib/scene-health";
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { skillGroups } from "@/data/profile";
+import { projectColors, projectHref, projects } from "@/data/projects";
+import { SkillPit } from "@/components/skills/skill-pit";
+import { cn } from "@/lib/cn";
+import { useMedia } from "@/lib/webgl";
 
-/**
- * Skills are visible HTML until the keyboard scene is ready, and remain
- * available to assistive technology while the 3D keyboard is displayed.
- * Reduced motion, unavailable WebGL and scene failures keep the grid visible.
- */
-const SkillsSection = () => {
-  const { disable3D, ready } = usePerfProfile();
-  const sceneStatus = useSceneStatus();
-  const showGrid = !ready || disable3D || sceneStatus !== "ready";
+const ALL = "All";
+const everything = skillGroups.flatMap((g) => g.items);
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(frame);
-  }, [showGrid]);
+export function Skills() {
+  const wide = useMedia("(min-width: 1024px)");
+  const [picked, setPicked] = useState<string | null>(null);
+  const [selected, setSelected] = useState("TypeScript");
+  // Everything at once only fits on a large screen.
+  const group = picked && (wide || picked !== ALL) ? picked : wide ? ALL : skillGroups[0].name;
+  const items = group === ALL ? everything : skillGroups.find((g) => g.name === group)!.items;
+  const usedIn = projects.filter((p) => p.stack.includes(selected));
 
   return (
-    <SectionWrapper
-      id="skills"
-      className={showGrid
-        ? "flex w-full min-h-screen flex-col justify-center py-24"
-        : "w-full h-screen md:h-[150dvh] pointer-events-none"}
-    >
-      <SectionHeader
-        id="skills"
-        title="Tech Stack"
-        desc={showGrid ? "Tools I build with" : "(hint: press a key)"}
-        className={showGrid ? "static mb-14" : undefined}
-      />
-      <ul className={showGrid ? "mx-auto grid w-full max-w-5xl grid-cols-2 gap-3 px-4 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5" : "sr-only"}>
-        {KEYBOARD_SKILL_ORDER.map((name) => SKILLS[name]).map((skill) => (
-          <li
-            key={skill.name}
-            style={{ "--skill": skill.color } as CSSProperties}
-            className={cn(
-              // the section sits inside `.canvas-overlay-mode` (pointer-events
-              // disabled so the 3D canvas can be clicked through); re-enable on
-              // the whole card so hover isn't limited to the icon/label.
-              "pointer-events-auto",
-              "group relative flex flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl p-5",
-              "border border-border/60 bg-secondary/20 backdrop-blur-sm",
-              "transition-[transform,border-color,background-color,box-shadow] duration-300",
-              "hover:-translate-y-1 hover:border-[var(--skill)] hover:bg-secondary/40",
-              "hover:shadow-[0_10px_40px_-12px_var(--skill)]"
-            )}
-          >
-            {/* per-skill colored glow */}
-            <span
-              aria-hidden
-              style={{ background: "var(--skill)" }}
-              className="pointer-events-none absolute -top-6 h-16 w-16 rounded-full opacity-25 blur-2xl transition-opacity duration-300 group-hover:opacity-70"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={skill.icon}
-              alt={skill.label}
-              width={44}
-              height={44}
-              loading="lazy"
-              className="relative size-9 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-110 md:size-11"
-            />
-            <span className="relative text-center text-xs font-medium text-foreground/80 transition-colors group-hover:text-foreground md:text-sm">
-              {skill.label}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </SectionWrapper>
-  );
-};
+    <section id="skills" aria-labelledby="skills-title" className="bg-paper py-24 lg:py-36">
+      <div className="frame grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 id="skills-title" className="text-head lg:col-span-9">Technologies I work with.</h2>
+        <p className="max-w-[36ch] text-lead text-char lg:col-span-3">Throw them around. Choose one to see where I used it.</p>
+      </div>
 
-export default SkillsSection;
+      <div className="mx-auto mt-10 max-w-[1680px] px-3 sm:px-5 lg:mt-14">
+        <div role="group" aria-label="Show skills in" className="-mx-3 mb-4 flex gap-1.5 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:-mx-5 lg:flex-wrap lg:px-12">
+          {[ALL, ...skillGroups.map((g) => g.name)].map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={name === group}
+              onClick={() => {
+                setPicked(name);
+                const next = skillGroups.find((g) => g.name === name);
+                if (next && !next.items.includes(selected)) setSelected(next.items[0]);
+              }}
+              className={cn(
+                "min-h-11 shrink-0 rounded-full px-4 text-[0.95rem] font-medium transition-colors",
+                name === ALL && "hidden lg:block",
+                name === group ? "bg-ink text-paper" : "bg-fog text-char hover:bg-light"
+              )}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+
+        <SkillPit key={group} items={items} selected={selected} onSelect={setSelected} />
+
+        <div aria-live="polite" className="mt-6 flex min-h-[7rem] flex-col gap-4 px-2 sm:px-3 lg:min-h-14 lg:flex-row lg:items-center lg:gap-6 lg:px-7">
+          <p className="font-display text-[1.6rem] font-medium leading-tight tracking-[-0.03em]">{selected}</p>
+          {usedIn.length ? (
+            <ul className="flex flex-wrap gap-2">
+              {usedIn.map((p) => (
+                <li key={p.slug} style={projectColors(p)}>
+                  <Link href={projectHref(p)} className="group flex min-h-11 items-center gap-2 rounded-full bg-project px-5 py-2 font-medium text-on-project">
+                    {p.title}
+                    <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-graphite">Part of my toolkit, but not used in a project on this site.</p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

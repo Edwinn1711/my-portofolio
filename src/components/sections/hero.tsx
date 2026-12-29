@@ -1,192 +1,110 @@
+"use client";
 
-import { cn } from "@/lib/utils";
-import Link from "next/link";
-import { Button } from "../ui/button";
-import { ArrowUpRight, FileText } from "lucide-react";
-import { usePreloader } from "../preloader";
-import { BlurIn, BoxReveal } from "../reveal-animations";
-import ScrollDownIcon from "../scroll-down-icon";
-import { SiGithub, SiLinkedin } from "react-icons/si";
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { config } from "@/data/config";
-import SectionWrapper from "../ui/section-wrapper";
+import { Portrait, PortraitHand } from "@/components/hero/portrait";
+import { ScreenRing } from "@/components/hero/screen-ring";
+import { Magnetic } from "@/components/ui/magnetic";
 
-const HeroSection = () => {
-  const { isLoading } = usePreloader();
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-  // Get the name from config.ts
-  const [firstName, ...remainingNames] = config.author
-    .trim()
-    .split(/\s+/);
+const PORTRAIT =
+  "pointer-events-none absolute left-1/2 top-[5.25rem] h-[max(100%,142vw)] -translate-x-1/2 sm:h-[112%] lg:top-[12%] lg:h-[110%]";
+const NAME = ["Devin", "Siahaan"];
 
-  const lastName = remainingNames.join(" ");
+export function Hero() {
+  const root = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap
+          .timeline({ defaults: { ease: "expo.out" } })
+          .from("[data-ring]", { opacity: 0, scale: 0.86, duration: 1.8 })
+          .from("[data-portrait]", { yPercent: 16, opacity: 0, duration: 1.4 }, 0.15)
+          .from("[data-letter]", { yPercent: 115, duration: 1.2, stagger: 0.045 }, 0.35)
+          .from("[data-copy]", { y: 28, opacity: 0, duration: 1, stagger: 0.1 }, 0.9);
+
+        const scrub = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+        gsap.to("[data-ring-scroll]", { yPercent: 14, scale: 1.14, ease: "none", scrollTrigger: scrub });
+        gsap.to("[data-name]", { yPercent: -40, ease: "none", scrollTrigger: scrub });
+      });
+    },
+    { scope: root }
+  );
 
   return (
-    <SectionWrapper
-      id="hero"
-      className={cn("relative w-full min-h-[100dvh] md:h-screen")}
+    <section
+      ref={root}
+      id="home"
+      className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_50%_38%,#ffffff,#e4e4e2_70%,#cfd0d1)] lg:h-[100svh] lg:max-h-[1200px] lg:min-h-[640px]"
     >
-      <div className="grid min-h-[100dvh] md:grid-cols-2">
-        <div
-          className={cn(
-            "relative z-[2] col-span-1",
-            "min-h-[100dvh] md:min-h-[calc(100dvh-4rem)]",
-            "flex flex-col items-start justify-center",
-            "px-6 pt-24 pb-20",
-            "sm:px-10 md:px-12 lg:px-16 xl:px-24"
-          )}
-        >
-          {!isLoading && (
-            <div className="flex w-full max-w-xl flex-col">
-
-              {/* INTRODUCTION */}
-              <BlurIn delay={0.7}>
-                <p
-                  className={cn(
-                    "mb-4 font-medium",
-                    "text-base sm:text-lg",
-                    "text-slate-500 dark:text-zinc-400"
-                  )}
-                >
-                  Hi, I am
-                </p>
-              </BlurIn>
-
-              {/* NAME */}
-              <BlurIn delay={1}>
-                <h1
-                  className={cn(
-                    "font-display font-bold tracking-tight",
-                    "leading-[0.95] cursor-default",
-                    "text-6xl sm:text-7xl",
-                    "md:text-6xl lg:text-7xl xl:text-8xl",
-                    "text-slate-900 dark:text-white"
-                  )}
-                >
-                  <span className="block">
-                    {firstName}
-                  </span>
-
-                  {lastName && (
-                    <span className="block">
-                      {lastName}
-                    </span>
-                  )}
-                </h1>
-              </BlurIn>
-
-              {/* PROFESSIONAL TITLE */}
-              <BlurIn delay={1.2}>
-                <p
-                  className={cn(
-                    "mt-6 text-base sm:text-lg font-medium",
-                    "text-slate-700 dark:text-zinc-300"
-                  )}
-                >
-                  Computer Technology Student
-                </p>
-              </BlurIn>
-
-              {/* AREAS OF INTEREST */}
-              <BlurIn delay={1.4}>
-                <p
-                  className={cn(
-                    "mt-2 max-w-md",
-                    "text-sm sm:text-base leading-relaxed",
-                    "text-slate-500 dark:text-zinc-400"
-                  )}
-                >
-                  Cybersecurity · Web Development · Full-Stack Development
-                </p>
-              </BlurIn>
-
-              {/* SHORT DESCRIPTION */}
-              <BlurIn delay={1.6}>
-                <p
-                  className={cn(
-                    "mt-4 max-w-md text-sm leading-6",
-                    "text-slate-500 dark:text-zinc-400"
-                  )}
-                >
-                  Passionate about building secure, functional,
-                  and visually engaging digital experiences.
-                  Always learning, exploring, and creating.
-                </p>
-              </BlurIn>
-
-              {/* ACTION BUTTONS */}
-              <div className="mt-8 flex w-fit flex-col gap-3">
-
-                {/* DOWNLOAD CV */}
-                <Link
-                  href="/devinsiahaancv.pdf"
-                  download="Devin-Siahaan-CV.pdf"
-                  className="flex-1"
-                >
-                  <BoxReveal delay={2} width="100%">
-                    <Button className="flex w-full items-center gap-2">
-                      <FileText size={24} />
-                      <span>Download CV</span>
-                    </Button>
-                  </BoxReveal>
-                </Link>
-
-                {/* CONTACT AND SOCIAL LINKS */}
-                <div className="flex flex-wrap items-center gap-2">
-
-                  <Link href="#contact">
-                    <Button
-                      variant="outline"
-                      className="flex items-center gap-2"
-                    >
-                      Contact Me
-                      <ArrowUpRight size={16} />
-                    </Button>
-                  </Link>
-
-                  {/* GITHUB */}
-                  {config.social.github && (
-                    <Link
-                      href={config.social.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Visit my GitHub"
-                    >
-                      <Button variant="outline">
-                        <SiGithub size={20} />
-                      </Button>
-                    </Link>
-                  )}
-
-                  {/* LINKEDIN */}
-                  {config.social.linkedin && (
-                    <Link
-                      href={config.social.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Visit my LinkedIn"
-                    >
-                      <Button variant="outline">
-                        <SiLinkedin size={20} />
-                      </Button>
-                    </Link>
-                  )}
-
-                </div>
-              </div>
-            </div>
-          )}
+      <div
+        ref={stage}
+        className="relative h-[min(74svh,165vw)] min-h-[480px] cursor-grab touch-pan-y overflow-hidden active:cursor-grabbing lg:absolute lg:inset-0 lg:h-auto lg:min-h-0"
+      >
+        <div data-ring-scroll className="absolute inset-0">
+          <div data-ring className="absolute inset-0">
+            <ScreenRing stage={stage} />
+          </div>
         </div>
 
-        {/* KEEP THIS FOR THE EXISTING 3D KEYBOARD */}
-        <div className="grid col-span-1"></div>
+        <div data-portrait className={PORTRAIT}>
+          <Portrait stage={stage} />
+        </div>
+
+        <h1
+          data-name
+          aria-label="Devin Siahaan"
+          className="pointer-events-none absolute inset-x-0 bottom-8 text-center text-[25vw] font-bold uppercase leading-[0.8] tracking-[-0.06em] text-white mix-blend-difference sm:text-[22vw] lg:bottom-[19svh] lg:whitespace-nowrap lg:text-[min(13.1vw,34svh)]"
+        >
+          {NAME.map((word) => (
+            <span key={word} aria-hidden="true" className="block overflow-hidden px-[0.06em] pt-[0.06em] lg:inline-block lg:[&+&]:ml-[0.12em]">
+              {[...word].map((letter, i) => (
+                <span key={i} data-letter className="inline-block">
+                  {letter}
+                </span>
+              ))}
+            </span>
+          ))}
+        </h1>
+
+        <div data-portrait className={PORTRAIT} aria-hidden="true">
+          <PortraitHand />
+        </div>
       </div>
 
-      {/* SCROLL INDICATOR */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
-        <ScrollDownIcon />
+      <div className="relative -mt-6 rounded-t-[1.75rem] bg-paper pb-14 pt-8 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:rounded-none lg:bg-transparent lg:pb-[3.5svh] lg:pt-0">
+        <div className="frame flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+          <div data-copy className="lg:max-w-[23rem]">
+            <p className="flex items-center gap-3 text-[0.95rem] font-medium">
+              <span className="pulse-dot h-2 w-2 rounded-full bg-up" aria-hidden="true" />
+              {config.availability}
+            </p>
+            <p className="mt-3 text-[1.05rem] leading-relaxed text-char">
+              <strong className="font-semibold text-ink">Engineering beyond limits.</strong> Building intelligent, secure, and meaningful digital systems.
+            </p>
+          </div>
+          <div data-copy className="flex flex-col gap-3 sm:flex-row lg:pointer-events-auto">
+            <Magnetic>
+              <a href="#projects" className="btn-ink group w-full lg:px-6">
+                Explore my work
+                <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </a>
+            </Magnetic>
+            <a href={config.resume} download={config.resumeFileName} className="btn-glass group lg:px-6">
+              Resume
+              <ArrowDown className="h-5 w-5 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </div>
-    </SectionWrapper>
+    </section>
   );
-};
-
-export default HeroSection;
+}

@@ -1,9 +1,16 @@
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
 
   cacheComponents: true,
+
+  // Addresses of the previous site that may still be shared or indexed.
+  async redirects() {
+    return [
+      { source: "/resume", destination: "/devinsiahaancv.pdf", permanent: false },
+      { source: "/blogs/:path*", destination: "/", permanent: false },
+    ];
+  },
 
   async headers() {
     return [
@@ -25,15 +32,6 @@ const nextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
-          },
-        ],
-      },
-      {
-        source: "/assets/(.*)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=3600, must-revalidate",
           },
         ],
       },

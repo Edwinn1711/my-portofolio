@@ -1,53 +1,25 @@
-const config = {
-  title: "Devin Edwin Frederico Siahaan | Computer Technology Student",
-  description: {
-    long: "I'm Devin Edwin Frederico Siahaan, a Diploma in Computer Technology student at Institut Teknologi Del, Indonesia. I'm passionate about cybersecurity, web design, and full-stack development. My project experience includes web application development, backend systems, mobile development, REST API integration, and database management. I enjoy exploring new technologies, designing intuitive digital experiences, and developing practical solutions to real-world challenges. Currently preparing for an internship opportunity to gain industry experience, collaborate with professional teams, and continue growing as a technology professional.",
-    short:
-      "Devin Siahaan is a Computer Technology student at Institut Teknologi Del, interested in cybersecurity, web design, and full-stack development.",
-  },
-  keywords: [
-    "Devin Siahaan",
-    "Devin Portofolio",
-    "Full Stack Development",
-    "Cybersecurity",
-    "web development",
-    "Web Design",
-    "Full Stack Development",
-    "Full Stack Engineer",
-    "Software Development",
-    "Application Security",
-    "API Security",
-    "Database & Data Security",
-    "MongoDB",
-    "MariaDB",
-    "PostgreSQL",
-    "TypeScript",
-    "Go Programming",
-    "Postman",
-    "React",
-    "Next.js",
-    "WordPress",
-    "Laravel",
-    "Docker",
-    "Framer Motion",
-  ],
-  author: "Devin Siahaan",
+export const config = {
+  fullName: "Devin Edwin Frederico Siahaan",
+  brand: "DEVIN.SIAHAAN",
+  title: "Devin Edwin Frederico Siahaan | Portofolio",
+  description:
+    "Portfolio of Devin Edwin Frederico Siahaan, a Diploma III Computer Technology student at Del Institute of Technology, Indonesia.",
+  availability: "Open to internships in 2027",
+  site: "https://devin-siahaan-portofolio.vercel.app",
   email: "devinedwinsiahaan171105@gmail.com",
-  site: "https://v0-devinsiahaan.vercel.app",
-
-  // for github stars button
-  githubUsername: "Edwinn1711",
-  githubRepo: "my-portofolio",
-
-  get ogImg() {
-    return this.site + "/assets/seo/og-image.jpg";
-  },
+  resume: "/devinsiahaancv.pdf",
+  resumeFileName: "Devin-Siahaan-Resume.pdf",
   social: {
-    twitter: "",
     linkedin: "https://www.linkedin.com/in/devin-siahaan-603493382",
-    instagram: "https://www.instagram.com/devinn.s_?srtk=MzhkbHVtdzVtdDMy",
-    facebook: "https://www.facebook.com/share/1Dhymm3sNN/",
     github: "https://github.com/Edwinn1711",
   },
-};
-export { config };
+} as const;
+
+export const navigation = [
+  { label: "Home", href: "/#home", id: "home" },
+  { label: "About", href: "/#about", id: "about" },
+  { label: "Projects", href: "/#projects", id: "projects" },
+  { label: "Skills", href: "/#skills", id: "skills" },
+  { label: "Journey", href: "/#journey", id: "journey" },
+  { label: "Contact", href: "/#contact", id: "contact" },
+] as const;

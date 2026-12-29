@@ -4,13 +4,9 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 export default defineConfig([
   ...nextVitals,
   {
-    // Report new compiler diagnostics during migration without blocking existing animation code.
-    rules: {
-      "react-hooks/immutability": "warn",
-      "react-hooks/refs": "warn",
-      "react-hooks/set-state-in-effect": "warn",
-      "react-hooks/preserve-manual-memoization": "warn",
-    },
+    // Three.js cameras, scenes, and overlay labels are updated in place by design.
+    files: ["src/components/topology/topology-scene.tsx"],
+    rules: { "react-hooks/immutability": "off" },
   },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);
