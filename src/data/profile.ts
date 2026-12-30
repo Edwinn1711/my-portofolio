@@ -24,6 +24,8 @@ export const skillGroups = [
 /** Certificate numbers and signatures are blurred in the files. */
 export const courses = [
   { title: "HCIA-openEuler V2.0", issuer: "Huawei ICT Academy", date: "Dec 2026", image: "/images/certificates/hcia-openeuler.webp", width: 1100, height: 1556 },
+  { title: "Operating System Basics and openEuler Practice", issuer: "Huawei ICT Academy", date: "Dec 2026", image: "/images/certificates/os-basics.webp", width: 1100, height: 1556 },
+  { title: "Computer Networks V1.0", issuer: "Huawei ICT Academy", date: "Dec 2026", image: "/images/certificates/computer-networks.webp", width: 1100, height: 1556 },
   { title: "HCIA-Security V4.0", issuer: "Huawei ICT Academy", date: "Nov 2026", image: "/images/certificates/hcia-security.webp", width: 1100, height: 1556 },
   { title: "HCIA-Datacom V1.0", issuer: "Huawei ICT Academy", date: "Nov 2025", image: "/images/certificates/hcia-datacom.webp", width: 1100, height: 1556 },
   { title: "HCIA-Storage V5.0", issuer: "Huawei ICT Academy", date: "Oct 2025", image: "/images/certificates/hcia-storage.webp", width: 1100, height: 1556 },

@@ -14,18 +14,19 @@ const certificates: Photo[] = courses.map((c) => ({
   alt: `${c.title} course completion certificate for Devin Siahaan, from ${c.issuer}`,
 }));
 
-/** Upright papers first, then the wide ones. Within a row all papers have one height, because each column is as wide as its paper. */
+/** Upright papers first, then the wide ones. Upright papers share one shape, so equal columns fit them. The wide ones differ, so each column is as wide as its paper to keep one height. */
 const numbered = courses.map((c, index) => ({ ...c, index }));
-const rows = [numbered.filter((c) => c.width < c.height), numbered.filter((c) => c.width >= c.height)];
-const columns = (row: typeof numbered) => row.map((c) => `minmax(0,${(c.width / c.height).toFixed(3)}fr)`).join(" ");
+const upright = numbered.filter((c) => c.width < c.height);
+const wide = numbered.filter((c) => c.width >= c.height);
+const wideColumns = wide.map((c) => `minmax(0,${(c.width / c.height).toFixed(3)}fr)`).join(" ");
 
 export function Certificates() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
     <>
-      {rows.map((row) => (
-        <ul key={row[0].title} className="mt-4 grid gap-4 sm:mt-8 sm:[grid-template-columns:var(--columns)]" style={{ "--columns": columns(row) } as React.CSSProperties}>
+      {[upright, wide].map((row) => (
+        <ul key={row[0].title} className={`mt-4 grid gap-4 sm:mt-8 ${row === wide ? "sm:[grid-template-columns:var(--columns)]" : "sm:grid-cols-3 sm:gap-y-8 lg:grid-cols-6"}`} style={row === wide ? ({ "--columns": wideColumns } as React.CSSProperties) : undefined}>
           {row.map((c) => (
             <li key={c.title}>
               <button
