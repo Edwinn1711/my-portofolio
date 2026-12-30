@@ -23,9 +23,11 @@ export const skillGroups = [
 
 /** Certificate numbers and signatures are blurred in the files. */
 export const courses = [
+  { title: "HCIA-openEuler V2.0", issuer: "Huawei ICT Academy", date: "Dec 2026", image: "/images/certificates/hcia-openeuler.webp", width: 1100, height: 1556 },
   { title: "HCIA-Security V4.0", issuer: "Huawei ICT Academy", date: "Nov 2026", image: "/images/certificates/hcia-security.webp", width: 1100, height: 1556 },
   { title: "HCIA-Datacom V1.0", issuer: "Huawei ICT Academy", date: "Nov 2025", image: "/images/certificates/hcia-datacom.webp", width: 1100, height: 1556 },
   { title: "HCIA-Storage V5.0", issuer: "Huawei ICT Academy", date: "Oct 2025", image: "/images/certificates/hcia-storage.webp", width: 1100, height: 1556 },
+  { title: "AI Fluency: Framework and Foundations", issuer: "Claude Academy", date: "Dec 2026", image: "/images/certificates/ai-fluency.webp", width: 1500, height: 1021 },
   { title: "AWS Cloud Practitioner Essentials", issuer: "Amazon Web Services", date: "Dec 2026", image: "/images/certificates/aws.webp", width: 1500, height: 1159 },
   { title: "Introduction to Linux (LFS101)", issuer: "The Linux Foundation", date: "Dec 2026", image: "/images/certificates/linux.webp", width: 1500, height: 1162 },
 ];
