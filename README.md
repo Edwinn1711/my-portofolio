@@ -6,7 +6,7 @@ Personal portfolio of Devin Edwin Frederico Siahaan, a Diploma III Computer Tech
 
 ## What is in it
 
-- **Home page:** a hero with a turning ring of project screens, about, five projects in their own colours, a failover model, skills, achievements, journey, philosophy, and contact.
+- **Home page:** a hero with a turning ring of project screens, about, six projects in their own colours, a failover model, skills, achievements, journey, philosophy, and contact.
 - **Failover model:** visitors switch servers off and watch traffic move. It is a simplified model of the HAProxy and MongoDB Replica Set lab project, not a live system.
 - **Skills:** pills with real physics. Drag or throw them, or choose one to see the projects that used it.
 - **Projects:** `/projects` lists all of them, and each one has its own page.

@@ -16,7 +16,7 @@ const SCREENS: [slug: string, shot: string][] = [
   ["cybersecurity-readiness-index", "Result"],
   ["beritaindo", "Category"],
   ["cybersecurity-readiness-index", "Operator"],
-  ["projectam", "Dashboard"],
+  ["taskflow", "Dashboard"],
   ["cybersecurity-readiness-index", "AI suggestions"],
 ];
 const STEP = 360 / SCREENS.length;

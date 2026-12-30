@@ -36,7 +36,7 @@ export type Project = {
 const TEST_DATA = "Test data. The interface is in Indonesian.";
 const CONCEPT = "UI concept, not a screenshot. Result figures are left blank on purpose.";
 
-/** The first five are shown in full on the home page, the rest as an index. */
+/** The first six are shown in full on the home page, the rest as an index. */
 export const projects: Project[] = [
   {
     slug: "cybersecurity-readiness-index",
@@ -223,6 +223,51 @@ export const projects: Project[] = [
     live: "https://beritaindo.vercel.app",
   },
   {
+    slug: "taskflow",
+    color: { background: "#FF9ECF", text: "#050505" },
+    title: "TaskFlow",
+    tagline: "Team tasks with an AI assistant that answers from the real task data.",
+    category: "Full-stack engineering and AI",
+    kind: "Technical project",
+    role: "Full stack developer",
+    period: "Dec 2026",
+    summary: "A task management application for teams, with a dashboard, a board, and an AI assistant that answers questions about the tasks.",
+    contributions: [
+      "Built the frontend with Next.js and TypeScript, and the REST API with Python, FastAPI, SQLAlchemy, and PostgreSQL.",
+      "Created an AI assistant with Gemini function calling that answers through read-only queries.",
+      "Added a task table, a drag-and-drop board, quick search, deadline alerts, and a team workload dashboard.",
+      "Secured sign-in with JWT in HttpOnly cookies, Argon2 password hashing, and rate limits.",
+      "Wrote API tests with pytest, and documented the API with an ERD and a Postman collection.",
+    ],
+    decisions: [
+      {
+        title: "The model never touches the database",
+        body: "Gemini only chooses one of three read-only functions. The backend checks the parameters, runs the query, and returns the result.",
+      },
+      {
+        title: "Answers lead to the task",
+        body: "The backend matches the titles in an answer with the query result, so every task it names opens with one click.",
+      },
+      {
+        title: "Scripts cannot read the token",
+        body: "The Next.js server keeps the JWT in an HttpOnly cookie, and refuses changes that another website asks for.",
+      },
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "PostgreSQL", "SQLAlchemy", "Gemini API", "pytest"],
+    flow: [
+      { label: "Browser", nodes: ["Dashboard and board", "AI chat"] },
+      { label: "Next.js server", nodes: ["Session cookie", "Origin check"] },
+      { label: "FastAPI", nodes: ["JWT and validation", "Assistant functions"] },
+      { label: "Data", nodes: ["SQLAlchemy", "PostgreSQL"] },
+    ],
+    shots: [
+      { src: "/images/taskflow/dashboard.webp", width: 1440, height: 1431, label: "Dashboard", alt: "TaskFlow dashboard with task counts, deadlines by day, and team workload", note: "Demo data." },
+      { src: "/images/taskflow/board.webp", width: 1440, height: 1087, label: "Board", alt: "TaskFlow board with tasks in todo, in progress, and done", note: "Demo data." },
+      { src: "/images/taskflow/assistant.webp", width: 1440, height: 900, label: "AI assistant", alt: "TaskFlow AI assistant naming the overdue task and who works on it", note: "Demo data." },
+      { src: "/images/taskflow/table.webp", width: 1440, height: 900, label: "Table", alt: "TaskFlow task table with status, deadline, and assignee", note: "Demo data." },
+    ],
+  },
+  {
     slug: "cri-student-platform",
     color: { background: "#16B8A6", text: "#050505" },
     title: "CRI Platform for Students",
@@ -326,7 +371,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const featured = projects.slice(0, 5);
+export const featured = projects.slice(0, 6);
 export const findProject = (slug: string) => projects.find((p) => p.slug === slug);
 export const projectHref = (p: Pick<Project, "slug">) => `/projects/${p.slug}`;
 export const projectColors = (p: Pick<Project, "color">) =>

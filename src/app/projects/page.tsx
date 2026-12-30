@@ -4,7 +4,7 @@ import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Nine projects by Devin Edwin Frederico Siahaan in full-stack development, cybersecurity, AI, and infrastructure.",
+  description: "Ten projects by Devin Edwin Frederico Siahaan in full-stack development, cybersecurity, AI, and infrastructure.",
 };
 
 export default function ProjectsPage() {
